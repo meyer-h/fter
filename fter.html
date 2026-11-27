@@ -1,0 +1,62 @@
+<div style="page-break-inside: avoid">
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr>
+  <td style="width:5%" valign="top">
+    <img src="https://sits.ude.oslo.no/sipr/sits.urd/images/oslopil.png">
+  </td>
+
+  <td style="font-size:11px; color:#424089;" width="31%" valign="top">
+    <b><span id="loc"></span><br />
+    Utdanningsetaten<br />
+    Oslo kommune</b>
+  </td>
+
+  <td style="font-size:11px; color:#424089;" width="31%" valign="top">
+    Besøksadresse:<br />
+    [ADDR]<br />
+    Postadresse:<br />
+    Postboks 6127 Etterstad,<br />
+    0602 OSLO
+  </td>
+
+  <td style="font-size:11px; color:#424089;" width="31%" valign="top">
+    Telefon: [PHONE]<br />
+    Postmottak@ude.oslo.kommune.no<br />
+    Org. nr.: [ORG]<br />
+    [AMS_NOTE]
+  </td>
+</tr>
+</table>
+</div>
+
+<script>
+function getParameterByName(name) {
+    var match = RegExp('[?&]' + name + '=([^&]*)')
+        .exec(window.location.search);
+
+    return match
+        ? decodeURIComponent(match[1].replace(/\+/g, ' '))
+        : '';
+}
+
+window.onload = function() {
+
+    var docTitle = getParameterByName('title');
+    var loc = '';
+
+    if (docTitle === 'Test Document A') {
+        loc = 'Location A';
+    }
+    else if (docTitle === 'Test Document B') {
+        loc = 'Location B';
+    }
+    else if (docTitle === 'Test Document C') {
+        loc = 'Location C';
+    }
+    else {
+        loc = 'Default Location';
+    }
+
+    document.getElementById('loc').textContent = loc;
+};
+</script>
