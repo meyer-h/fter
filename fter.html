@@ -6,6 +6,7 @@ p { margin: 0; }
 ul { margin-top: 0; }
 </style>
 </head>
+
 <body width="100%">
 <div style="page-break-inside: avoid">
 <table width="100%" cellpadding="0" cellspacing="0">
@@ -22,17 +23,17 @@ ul { margin-top: 0; }
 
   <td style="font-size:11px; color:#424089;" width="31%" valign="top">
     Besøksadresse:<br />
-    [ADDR]<br />
+    <span id="addr"></span><br />
     Postadresse:<br />
     Postboks 6127 Etterstad,<br />
     0602 OSLO
   </td>
 
   <td style="font-size:11px; color:#424089;" width="31%" valign="top">
-    Telefon: [PHONE]<br />
+    Telefon: <span id="phone"></span><br />
     Postmottak@ude.oslo.kommune.no<br />
-    Org. nr.: [ORG]<br />
-    [AMS_NOTE]
+    <span id="org_line">Org. nr.: <span id="org"></span><br /></span>
+    <span id="ams_note"></span>
   </td>
 </tr>
 </table>
@@ -48,25 +49,103 @@ function getParameterByName(name) {
         : '';
 }
 
+var schools = {
+    'AOF': {
+        name: 'AOF Voksenopplæring',
+        addr: 'TORGGATA 5',
+        phone: '23061870 / 75',
+        org: '',
+        note: ''
+    },
+    'ASE': {
+        name: 'Oslo VO Nydalen',
+        addr: 'NYDALSVEIEN 38',
+        phone: '23 39 39 00',
+        org: '974590735',
+        note: 'https://nydalen.oslovo.no/'
+    },
+    'KIA': {
+        name: 'KIA, seksjon skole og barnehage',
+        addr: 'EBBELLS GATE 1',
+        phone: '48 31 41 53',
+        org: '',
+        note: ''
+    },
+    'ROS': {
+        name: 'Oslo VO Rosenhof',
+        addr: 'DYNEKILGATA 10',
+        phone: '22 38 77 00',
+        org: '873626232',
+        note: 'https://rosenhof.oslovo.no/'
+    },
+    'SER': {
+        name: 'Oslo VO Servicesenter',
+        addr: 'KAROLINE KRISTIANSENS VEI 8',
+        phone: '23470000',
+        org: '987391480',
+        note: 'https://servicesenter.oslovo.no/'
+    },
+    'SIN': {
+        name: 'Oslo Voksenopplæring Sinsen',
+        addr: 'CORT ADELERS GATE 30',
+        phone: '23 46 67 00',
+        org: '984611412',
+        note: ''
+    },
+    'SKU': {
+        name: 'Oslo VO Skullerud',
+        addr: 'OLAF HELSETS VEI 5, INNG. G, 3. ETASJE',
+        phone: '23 46 49 00',
+        org: '974589885',
+        note: 'https://skullerud.oslovo.no/'
+    },
+    'SME': {
+        name: 'Oslo VO Helsfyr',
+        addr: 'SVOVELSTIKKA 1-3',
+        phone: '23467700',
+        org: '988045500',
+        note: 'https://helsfyr.oslovo.no/'
+    },
+    'SOV': {
+        name: 'Fram videregående skole',
+        addr: 'GRENSEVEIEN 95',
+        phone: '23470070',
+        org: '',
+        note: ''
+    },
+    'UDA': {
+        name: 'Utdanningsetaten',
+        addr: 'GRENSESVINGEN 6',
+        phone: '22 38 77 00',
+        org: '974591073',
+        note: 'www.oslo.kommune.no/skole-og-utdanning'
+    },
+    'UDV': {
+        name: 'Oslo VO testskole',
+        addr: 'NYDALSVEIEN 38',
+        phone: '23 39 39 00',
+        org: '875291122',
+        note: 'https://osloskolen.no/'
+    }
+};
+
 window.onload = function() {
 
-    var docTitle = getParameterByName('title');
-    var loc = '';
+    var docTitle = getParameterByName('title')
+        .trim()
+        .toUpperCase();
 
-    if (docTitle === 'ROS') {
-        loc = 'Rosenhof';
-    }
-    else if (docTitle === 'Test Document B') {
-        loc = 'Location B';
-    }
-    else if (docTitle === 'Test Document C') {
-        loc = 'Location C';
-    }
-    else {
-        loc = 'Default Location';
-    }
+    var school = schools[docTitle] || schools['UDA'];
 
-    document.getElementById('loc').textContent = loc;
+    document.getElementById('loc').textContent = school.name;
+    document.getElementById('addr').textContent = school.addr;
+    document.getElementById('phone').textContent = school.phone;
+    document.getElementById('org').textContent = school.org;
+    document.getElementById('ams_note').textContent = school.note;
+
+    if (!school.org) {
+        document.getElementById('org_line').style.display = 'none';
+    }
 };
 </script>
 
